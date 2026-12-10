@@ -33,6 +33,11 @@ console.log('ENV DIAGNOSTIC:', {
   FFX_G: Boolean(process.env['FFX-G']),
   FFX_REPO: Boolean(process.env['FFX-REPO'])
 });
+console.log('AVAILABLE ENV KEYS:',
+  Object.keys(process.env).filter(
+    key => /FFX|PASS/i.test(key)
+  )
+);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT_DIR, 'data'));
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
